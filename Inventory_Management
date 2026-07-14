@@ -1,0 +1,101 @@
+products = {}
+
+# Add Product
+def add_product():
+
+    name = input("Enter Product Name: ")
+    qty = int(input("Enter Quantity: "))
+
+    products[name] = qty
+
+    print("Product Added")
+
+# Search Product
+def search_product():
+
+    name = input("Enter Product Name: ")
+
+    if name in products:
+        print(name, "Quantity =", products[name])
+
+    else:
+        print("Product Not Found")
+
+# Update Quantity
+def update_quantity():
+
+    name = input("Enter Product Name: ")
+
+    if name in products:
+
+        qty = int(input("Enter New Quantity: "))
+        products[name] = qty
+
+        print("Quantity Updated")
+
+    else:
+        print("Product Not Found")
+
+# Delete Product
+def delete_product():
+
+    name = input("Enter Product Name: ")
+
+    if name in products:
+
+        del products[name]
+        print("Product Deleted")
+
+    else:
+        print("Product Not Found")
+
+# Stock Report
+def stock_report():
+
+    if len(products) == 0:
+        print("No Products Available")
+        return
+
+    print("\nStock Report")
+
+    print("--------------------")
+
+    for i in products:
+
+        print(i, ":", products[i])
+
+# Menu
+while True:
+
+    print("\nInventory Management System")
+
+    print("1.Add Product")
+    print("2.Search Product")
+    print("3.Update Quantity")
+    print("4.Delete Product")
+    print("5.Stock Report")
+    print("6.Exit")
+
+    choice = int(input("Enter Choice: "))
+
+    if choice == 1:
+        add_product()
+
+    elif choice == 2:
+        search_product()
+
+    elif choice == 3:
+        update_quantity()
+
+    elif choice == 4:
+        delete_product()
+
+    elif choice == 5:
+        stock_report()
+
+    elif choice == 6:
+        print("Thank You")
+        break
+
+    else:
+        print("Invalid Choice")
